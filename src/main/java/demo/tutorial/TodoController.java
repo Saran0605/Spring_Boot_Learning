@@ -2,6 +2,7 @@ package demo.tutorial;
 
 import demo.tutorial.models.Todo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,6 +44,11 @@ public class TodoController {
     @DeleteMapping("/delete/{id}")
     void deleteTodo(@PathVariable Long id){
         todoService.deleteTodo(id);
+    }
+
+    @GetMapping("/page")
+    ResponseEntity<Page<Todo>> getTodoPaged(@RequestParam int page, @RequestParam int size){
+        return new ResponseEntity<>(todoService.getAllTodosPage(page,size), HttpStatus.OK);
     }
 
 
